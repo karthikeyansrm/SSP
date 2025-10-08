@@ -152,27 +152,29 @@ const Dashboard = () => {
               </Card>
 
               {/* 2. My Training */}
-              <Card className="h-full">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+              <Card className="h-full border-t-4 border-t-purple-500 shadow-lg hover:shadow-xl transition-shadow">
+                <CardHeader className="bg-gradient-to-r from-purple-50 to-violet-50">
+                  <CardTitle className="flex items-center gap-2 text-purple-700">
                     <Code className="w-5 h-5" />
                     My Training
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {trainingData.slice(0, 2).map((training, index) => (
-                    <div key={index} className="space-y-2">
+                    <div key={index} className="space-y-3 p-3 bg-gradient-to-r from-purple-50 to-white rounded-lg border-l-2 border-l-purple-400">
                       <div className="flex justify-between items-start">
-                        <p className="text-sm font-medium">{training.course}</p>
-                        <Badge variant={training.status === 'completed' ? 'default' : 'secondary'}>
+                        <p className="text-sm font-semibold text-gray-800">{training.course}</p>
+                        <Badge className={training.status === 'completed' 
+                          ? 'bg-emerald-500 hover:bg-emerald-500 text-white' 
+                          : 'bg-blue-500 hover:bg-blue-500 text-white'}>
                           {training.status}
                         </Badge>
                       </div>
-                      <Progress value={training.progress} className="h-2" />
-                      <p className="text-xs text-gray-500">{training.progress}% Complete</p>
+                      <Progress value={training.progress} className="h-3 bg-purple-100" />
+                      <p className="text-xs text-purple-700 font-medium">{training.progress}% Complete</p>
                     </div>
                   ))}
-                  <Button variant="outline" className="w-full border-[#6A0DAD] text-[#6A0DAD]">
+                  <Button variant="outline" className="w-full border-purple-500 text-purple-700 hover:bg-purple-50 font-medium">
                     View All Courses
                   </Button>
                 </CardContent>
