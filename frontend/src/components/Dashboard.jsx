@@ -46,20 +46,20 @@ const Dashboard = () => {
           <div className="lg:col-span-1 space-y-6">
             
             {/* Recent Updates */}
-            <Card className="border-l-4 border-l-[#6A0DAD]">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+            <Card className="border-l-4 border-l-blue-500 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50">
+                <CardTitle className="flex items-center gap-2 text-blue-700">
                   <Bell className="w-5 h-5" />
                   Recent Updates
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 {recentUpdates.map((update, index) => (
-                  <div key={index} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                    <div className="w-2 h-2 bg-[#FFD700] rounded-full mt-2 flex-shrink-0" />
+                  <div key={index} className="flex items-start gap-3 p-3 bg-gradient-to-r from-blue-50 to-white rounded-lg border-l-2 border-l-blue-400">
+                    <div className="w-2 h-2 bg-amber-500 rounded-full mt-2 flex-shrink-0" />
                     <div>
                       <p className="text-sm font-medium text-gray-800">{update.message}</p>
-                      <p className="text-xs text-gray-500">{update.timestamp}</p>
+                      <p className="text-xs text-blue-600 font-medium">{update.timestamp}</p>
                     </div>
                   </div>
                 ))}
