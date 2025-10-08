@@ -86,36 +86,7 @@ const ProfileHeroEdit = ({ onEditClick }) => {
                   </Badge>
                 </div>
 
-                {/* Quick Edit Buttons */}
-                <div className="mt-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-3">Edit Profile Sections</h3>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    {quickEditSections.map((section) => {
-                      const IconComponent = section.icon;
-                      return (
-                        <Button
-                          key={section.id}
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => onEditClick(section.id)}
-                          className={`${section.color} flex items-center gap-1 text-xs font-medium transition-colors`}
-                        >
-                          <IconComponent className="w-3 h-3" />
-                          {section.label}
-                        </Button>
-                      );
-                    })}
-                  </div>
-                  <div className="mt-3">
-                    <Button
-                      onClick={() => onEditClick('profile')}
-                      className="w-full bg-[#6A0DAD] hover:bg-[#5A0B8F] text-white"
-                    >
-                      <Edit3 className="w-4 h-4 mr-2" />
-                      Edit All Sections
-                    </Button>
-                  </div>
-                </div>
+                {/* Removed Quick Edit Buttons Section */}
               </div>
 
               {/* Right Column - QR Code and Score */}
