@@ -41,9 +41,9 @@ const ProfileHeroEdit = ({ onEditClick }) => {
   ];
 
   return (
-    <div className="bg-[#DEC8FE] py-8 px-6">
+    <div className="bg-gradient-to-br from-indigo-100 via-purple-50 to-blue-100 py-8 px-6">
       <div className="max-w-7xl mx-auto">
-        <Card className="bg-gradient-to-br from-yellow-100 to-yellow-200 border-0 shadow-xl rounded-2xl">
+        <Card className="bg-gradient-to-br from-amber-50 to-yellow-100 border-0 shadow-2xl rounded-2xl border-t-4 border-t-amber-400">
           <CardContent className="p-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
               
@@ -52,11 +52,11 @@ const ProfileHeroEdit = ({ onEditClick }) => {
                 {/* Profile Icon with Badge */}
                 <div className="flex items-start gap-4">
                   <div className="relative">
-                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#6A0DAD] to-[#FFD700] flex items-center justify-center">
+                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg">
                       <GraduationCap className="w-10 h-10 text-white" />
                     </div>
-                    <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-[#FFD700] rounded-full border-2 border-white flex items-center justify-center">
-                      <Award className="w-3 h-3 text-[#6A0DAD]" />
+                    <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-amber-400 rounded-full border-2 border-white flex items-center justify-center shadow-md">
+                      <Award className="w-3 h-3 text-indigo-700" />
                     </div>
                   </div>
                   <div className="flex-1">
