@@ -15,6 +15,7 @@ const Header = ({ activeTab, setActiveTab }) => {
     { id: 'training', label: 'My Training' },
     { id: 'experience', label: 'My Experience' },
     { id: 'opportunities', label: 'Opportunities' },
+    { id: 'profile', label: 'Edit Profile' },
     { id: 'share', label: 'Share Passport' }
   ];
 
