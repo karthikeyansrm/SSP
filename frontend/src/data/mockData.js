@@ -13,13 +13,38 @@ export const studentData = {
   passportId: "IIT-CSE-2024-001"
 };
 
-export const educationData = {
-  degree: "B.Tech Computer Science Engineering",
-  department: "Computer Science Engineering", 
-  university: "Indian Institute of Technology, Chennai",
-  yearOfPassing: "2025",
-  cgpa: "8.9/10.0"
-};
+export const educationData = [
+  {
+    id: 1,
+    degree: "B.Tech Computer Science Engineering",
+    department: "Computer Science Engineering", 
+    university: "Stanford University",
+    yearOfPassing: "2025",
+    cgpa: "8.9/10.0",
+    level: "Bachelor's",
+    status: "ongoing"
+  },
+  {
+    id: 2,
+    degree: "High School Diploma",
+    department: "Science Stream", 
+    university: "Springfield High School",
+    yearOfPassing: "2021",
+    cgpa: "9.2/10.0",
+    level: "High School",
+    status: "completed"
+  },
+  {
+    id: 3,
+    degree: "Advanced Python Certification",
+    department: "Computer Science", 
+    university: "MIT Online",
+    yearOfPassing: "2024",
+    cgpa: "A+",
+    level: "Certificate",
+    status: "completed"
+  }
+];
 
 export const trainingData = [
   {
