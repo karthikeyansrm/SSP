@@ -1,0 +1,270 @@
+import React from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
+import { Button } from './ui/button';
+import { Badge } from './ui/badge';
+import { Progress } from './ui/progress';
+import { 
+  Bell, 
+  TrendingUp, 
+  CheckCircle, 
+  Star, 
+  ExternalLink,
+  Edit,
+  Calendar,
+  Award,
+  Users,
+  Code,
+  MessageCircle
+} from 'lucide-react';
+import { 
+  recentUpdates, 
+  suggestions, 
+  educationData, 
+  trainingData, 
+  experienceData, 
+  technicalSkills, 
+  softSkills, 
+  opportunities 
+} from '../data/mockData';
+
+const Dashboard = () => {
+  const renderStars = (level) => {
+    return [...Array(5)].map((_, i) => (
+      <Star 
+        key={i} 
+        className={`w-4 h-4 ${i < level ? 'fill-[#FFD700] text-[#FFD700]' : 'text-gray-300'}`} 
+      />
+    ));
+  };
+
+  return (
+    <div className="bg-gray-50 py-8 px-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          {/* LEFT COLUMN - User Activity & Updates */}
+          <div className="lg:col-span-1 space-y-6">
+            
+            {/* Recent Updates */}
+            <Card className="border-l-4 border-l-[#6A0DAD]">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+                  <Bell className="w-5 h-5" />
+                  Recent Updates
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {recentUpdates.map((update, index) => (
+                  <div key={index} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+                    <div className="w-2 h-2 bg-[#FFD700] rounded-full mt-2 flex-shrink-0" />
+                    <div>
+                      <p className="text-sm font-medium text-gray-800">{update.message}</p>
+                      <p className="text-xs text-gray-500">{update.timestamp}</p>
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+
+            {/* Suggestions */}
+            <Card className="border-l-4 border-l-[#FFD700]">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-[#FFD700]">
+                  <TrendingUp className="w-5 h-5" />
+                  Suggested Next Steps
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {suggestions.map((suggestion, index) => (
+                  <div key={index} className="p-3 bg-[#DEC8FE] rounded-lg">
+                    <p className="text-sm font-medium text-[#2E004F]">{suggestion}</p>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* RIGHT COLUMN - 6 Key Boxes */}
+          <div className="lg:col-span-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+              {/* 1. My Education */}
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+                    <Award className="w-5 h-5" />
+                    My Education
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div>
+                    <p className="font-medium text-gray-800">{educationData.degree}</p>
+                    <p className="text-sm text-gray-600">{educationData.university}</p>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <p className="text-gray-500">Year</p>
+                      <p className="font-medium">{educationData.yearOfPassing}</p>
+                    </div>
+                    <div>
+                      <p className="text-gray-500">CGPA</p>
+                      <p className="font-medium">{educationData.cgpa}</p>
+                    </div>
+                  </div>
+                  <Button className="w-full bg-[#FFD700] hover:bg-[#E6C200] text-[#6A0DAD] font-medium">
+                    <Edit className="w-4 h-4 mr-2" />
+                    Edit Details
+                  </Button>
+                </CardContent>
+              </Card>
+
+              {/* 2. My Training */}
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+                    <Code className="w-5 h-5" />
+                    My Training
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {trainingData.slice(0, 2).map((training, index) => (
+                    <div key={index} className="space-y-2">
+                      <div className="flex justify-between items-start">
+                        <p className="text-sm font-medium">{training.course}</p>
+                        <Badge variant={training.status === 'completed' ? 'default' : 'secondary'}>
+                          {training.status}
+                        </Badge>
+                      </div>
+                      <Progress value={training.progress} className="h-2" />
+                      <p className="text-xs text-gray-500">{training.progress}% Complete</p>
+                    </div>
+                  ))}
+                  <Button variant="outline" className="w-full border-[#6A0DAD] text-[#6A0DAD]">
+                    View All Courses
+                  </Button>
+                </CardContent>
+              </Card>
+
+              {/* 3. My Experience */}
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+                    <Users className="w-5 h-5" />
+                    My Experience
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {experienceData.slice(0, 2).map((exp, index) => (
+                    <div key={index} className="p-3 bg-gray-50 rounded-lg">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <p className="font-medium text-sm">{exp.role}</p>
+                          <p className="text-xs text-gray-600">{exp.organization}</p>
+                          <p className="text-xs text-gray-500">{exp.duration}</p>
+                        </div>
+                        {exp.verified && (
+                          <Badge className="bg-[#28A745] hover:bg-[#28A745]">
+                            <Star className="w-3 h-3 mr-1" />
+                            Verified
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+
+              {/* 4. Opportunities */}
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+                    <ExternalLink className="w-5 h-5" />
+                    Opportunities
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {opportunities.slice(0, 2).map((opp, index) => (
+                    <div key={index} className="p-3 border border-gray-200 rounded-lg">
+                      <h4 className="font-medium text-sm">{opp.title}</h4>
+                      <p className="text-xs text-gray-600 mb-1">{opp.company}</p>
+                      <div className="flex items-center justify-between">
+                        <Badge variant="outline">{opp.type}</Badge>
+                        <Button size="sm" className="bg-[#FFD700] hover:bg-[#E6C200] text-[#6A0DAD]">
+                          Apply Now
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+
+              {/* 5. My Soft Skills */}
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+                    <MessageCircle className="w-5 h-5" />
+                    My Soft Skills
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div>
+                    <p className="text-sm font-medium mb-2">Languages</p>
+                    {softSkills.filter(skill => skill.type === 'language').map((skill, index) => (
+                      <div key={index} className="flex items-center justify-between mb-1">
+                        <span className="text-sm">{skill.name}</span>
+                        <div className="flex">
+                          {renderStars(skill.level)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium mb-2">Communication</p>
+                    {softSkills.filter(skill => skill.type === 'communication').map((skill, index) => (
+                      <div key={index} className="flex items-center justify-between mb-1">
+                        <span className="text-sm">{skill.name}</span>
+                        <div className="flex">
+                          {renderStars(skill.level)}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* 6. My Technical Skills */}
+              <Card className="h-full">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+                    <Code className="w-5 h-5" />
+                    My Skills (Technical)
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {technicalSkills.map((skill, index) => (
+                    <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-medium">{skill.name}</span>
+                        {skill.verified && (
+                          <Badge className="bg-[#28A745] hover:bg-[#28A745] text-xs px-1 py-0">
+                            <CheckCircle className="w-3 h-3 mr-1" />
+                            <Star className="w-3 h-3" />
+                          </Badge>
+                        )}
+                      </div>
+                      <div className="flex">
+                        {renderStars(skill.level)}
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Dashboard;
