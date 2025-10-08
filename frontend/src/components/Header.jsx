@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, ChevronDown, LogOut, Settings } from 'lucide-react';
+import { User, ChevronDown, LogOut, Settings, Edit3 } from 'lucide-react';
 import { Button } from './ui/button';
 import {
   DropdownMenu,
