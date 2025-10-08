@@ -139,14 +139,10 @@ const Dashboard = () => {
                       </div>
                     </div>
                   ))}
-                  <div className="flex gap-2 mt-4">
-                    <Button className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-medium">
-                      <Edit className="w-4 h-4 mr-2" />
-                      Edit Education
-                    </Button>
-                    <Button variant="outline" className="border-emerald-500 text-emerald-700 hover:bg-emerald-50">
-                      + Add More
-                    </Button>
+                  <div className="text-center mt-4">
+                    <p className="text-sm text-emerald-600 font-medium">
+                      Go to Profile → Edit to manage education
+                    </p>
                   </div>
                 </CardContent>
               </Card>
