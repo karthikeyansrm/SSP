@@ -55,6 +55,13 @@ const Header = ({ activeTab, setActiveTab }) => {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-48">
+            <DropdownMenuItem 
+              onClick={() => setActiveTab('profile')}
+              className="cursor-pointer"
+            >
+              <Edit3 className="w-4 h-4 mr-2" />
+              Edit Profile
+            </DropdownMenuItem>
             <DropdownMenuItem>
               <Settings className="w-4 h-4 mr-2" />
               Settings
