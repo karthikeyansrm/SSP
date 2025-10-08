@@ -78,10 +78,10 @@ const ProfileHeroEdit = ({ onEditClick }) => {
 
                 {/* Tags */}
                 <div className="flex flex-wrap gap-3">
-                  <Badge className="bg-[#DEC8FE] hover:bg-[#DEC8FE] text-[#6A0DAD] border-0 px-4 py-2 text-sm font-medium rounded-full">
+                  <Badge className="bg-gradient-to-r from-indigo-100 to-purple-100 hover:from-indigo-200 hover:to-purple-200 text-indigo-700 border-0 px-4 py-2 text-sm font-medium rounded-full shadow-sm">
                     Computer Science
                   </Badge>
-                  <Badge className="bg-[#DEC8FE] hover:bg-[#DEC8FE] text-[#6A0DAD] border-0 px-4 py-2 text-sm font-medium rounded-full">
+                  <Badge className="bg-gradient-to-r from-purple-100 to-pink-100 hover:from-purple-200 hover:to-pink-200 text-purple-700 border-0 px-4 py-2 text-sm font-medium rounded-full shadow-sm">
                     Class of 2025
                   </Badge>
                 </div>
