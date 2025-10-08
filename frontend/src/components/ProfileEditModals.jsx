@@ -9,82 +9,331 @@ import { Plus, Trash2, Edit3, Clock, CheckCircle } from 'lucide-react';
 import { useToast } from '../hooks/use-toast';
 
 export const EducationEditModal = ({ isOpen, onClose, data, onSave }) => {
+  const [educationList, setEducationList] = useState(data || []);
+  const [editingItem, setEditingItem] = useState(null);
+  const [isAdding, setIsAdding] = useState(false);
   const [formData, setFormData] = useState({
-    degree: data?.degree || '',
-    department: data?.department || '',
-    university: data?.university || '',
-    yearOfPassing: data?.yearOfPassing || '',
-    cgpa: data?.cgpa || ''
+    degree: '',
+    department: '',
+    university: '',
+    yearOfPassing: '',
+    cgpa: '',
+    level: 'Bachelor\'s',
+    status: 'ongoing'
   });
   const { toast } = useToast();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onSave(formData);
+  const levelOptions = [
+    'High School',
+    'Associate',
+    'Bachelor\'s',
+    'Master\'s',
+    'PhD',
+    'Certificate',
+    'Diploma'
+  ];
+
+  const statusOptions = [
+    'ongoing',
+    'completed'
+  ];
+
+  const resetForm = () => {
+    setFormData({
+      degree: '',
+      department: '',
+      university: '',
+      yearOfPassing: '',
+      cgpa: '',
+      level: 'Bachelor\'s',
+      status: 'ongoing'
+    });
+  };
+
+  const startEditing = (education) => {
+    setFormData(education);
+    setEditingItem(education.id);
+    setIsAdding(true);
+  };
+
+  const startAdding = () => {
+    resetForm();
+    setEditingItem(null);
+    setIsAdding(true);
+  };
+
+  const cancelEdit = () => {
+    setIsAdding(false);
+    setEditingItem(null);
+    resetForm();
+  };
+
+  const saveEducation = () => {
+    if (!formData.degree.trim() || !formData.university.trim()) {
+      toast({
+        title: "Error",
+        description: "Please fill in at least degree and university fields.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    if (editingItem) {
+      // Update existing education
+      setEducationList(educationList.map(edu => 
+        edu.id === editingItem ? { ...formData, id: editingItem } : edu
+      ));
+    } else {
+      // Add new education
+      const newEducation = {
+        ...formData,
+        id: Date.now(),
+        processing: true
+      };
+      setEducationList([...educationList, newEducation]);
+    }
+
+    setIsAdding(false);
+    setEditingItem(null);
+    resetForm();
+
     toast({
       title: "Education Updated",
       description: "Your education details are being processed for verification.",
     });
+  };
+
+  const deleteEducation = (id) => {
+    setEducationList(educationList.filter(edu => edu.id !== id));
+    if (editingItem === id) {
+      cancelEdit();
+    }
+  };
+
+  const handleSubmit = () => {
+    onSave(educationList);
     onClose();
+  };
+
+  const getLevelColor = (level) => {
+    switch (level) {
+      case 'Bachelor\'s': return 'bg-emerald-100 text-emerald-700';
+      case 'Master\'s': return 'bg-blue-100 text-blue-700';
+      case 'PhD': return 'bg-purple-100 text-purple-700';
+      case 'Certificate': return 'bg-amber-100 text-amber-700';
+      case 'High School': return 'bg-gray-100 text-gray-700';
+      default: return 'bg-gray-100 text-gray-700';
+    }
   };
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Edit3 className="w-5 h-5" />
-            Edit Education Details
+            Manage Education Details
           </DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <Label htmlFor="degree">Degree</Label>
-            <Input
-              id="degree"
-              value={formData.degree}
-              onChange={(e) => setFormData(prev => ({ ...prev, degree: e.target.value }))}
-              placeholder="e.g., B.Tech Computer Science"
-            />
-          </div>
-          <div>
-            <Label htmlFor="university">University</Label>
-            <Input
-              id="university"
-              value={formData.university}
-              onChange={(e) => setFormData(prev => ({ ...prev, university: e.target.value }))}
-              placeholder="e.g., Stanford University"
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <Label htmlFor="year">Year of Passing</Label>
-              <Input
-                id="year"
-                value={formData.yearOfPassing}
-                onChange={(e) => setFormData(prev => ({ ...prev, yearOfPassing: e.target.value }))}
-                placeholder="2025"
-              />
+        
+        <div className="space-y-4">
+          {/* Existing Education List */}
+          {educationList.map((education) => (
+            <div key={education.id} className={`p-4 border-l-4 rounded-lg ${
+              education.status === 'ongoing' 
+                ? 'border-l-blue-500 bg-blue-50' 
+                : education.level === 'Bachelor\'s' 
+                  ? 'border-l-emerald-500 bg-emerald-50'
+                  : education.level === 'Certificate'
+                    ? 'border-l-amber-500 bg-amber-50'
+                    : 'border-l-gray-500 bg-gray-50'
+            } hover:shadow-md transition-shadow`}>
+              <div className="flex items-start justify-between">
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-2">
+                    <h4 className="font-semibold text-gray-800">{education.degree}</h4>
+                    <Badge className={getLevelColor(education.level)}>
+                      {education.level}
+                    </Badge>
+                    <Badge className={education.status === 'ongoing' 
+                      ? 'bg-blue-500 hover:bg-blue-500 text-white' 
+                      : 'bg-emerald-500 hover:bg-emerald-500 text-white'}>
+                      {education.status}
+                    </Badge>
+                    {education.processing && (
+                      <Badge className="bg-orange-100 text-orange-800">
+                        <Clock className="w-3 h-3 mr-1" />
+                        Processing
+                      </Badge>
+                    )}
+                  </div>
+                  <p className="text-sm font-medium text-gray-600">{education.university}</p>
+                  <div className="grid grid-cols-3 gap-2 text-xs mt-2">
+                    <div>
+                      <span className="text-gray-500">Department:</span>
+                      <p className="font-medium">{education.department}</p>
+                    </div>
+                    <div>
+                      <span className="text-gray-500">Year:</span>
+                      <p className="font-medium">{education.yearOfPassing}</p>
+                    </div>
+                    <div>
+                      <span className="text-gray-500">Grade:</span>
+                      <p className="font-medium">{education.cgpa}</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex gap-1">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => startEditing(education)}
+                    className="text-blue-600 hover:text-blue-800 hover:bg-blue-50"
+                  >
+                    <Edit3 className="w-4 h-4" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => deleteEducation(education.id)}
+                    className="text-red-600 hover:text-red-800 hover:bg-red-50"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
             </div>
-            <div>
-              <Label htmlFor="cgpa">CGPA</Label>
-              <Input
-                id="cgpa"
-                value={formData.cgpa}
-                onChange={(e) => setFormData(prev => ({ ...prev, cgpa: e.target.value }))}
-                placeholder="8.9"
-              />
+          ))}
+
+          {/* Add/Edit Form */}
+          {isAdding ? (
+            <div className="p-4 border-2 border-dashed border-emerald-300 bg-emerald-50 rounded-lg space-y-4">
+              <h4 className="font-semibold text-emerald-700">
+                {editingItem ? 'Edit Education' : 'Add New Education'}
+              </h4>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="degree">Degree/Qualification *</Label>
+                  <Input
+                    id="degree"
+                    value={formData.degree}
+                    onChange={(e) => setFormData(prev => ({ ...prev, degree: e.target.value }))}
+                    placeholder="e.g., B.Tech Computer Science"
+                    className="bg-white"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="university">Institution *</Label>
+                  <Input
+                    id="university"
+                    value={formData.university}
+                    onChange={(e) => setFormData(prev => ({ ...prev, university: e.target.value }))}
+                    placeholder="e.g., Stanford University"
+                    className="bg-white"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="department">Department/Field</Label>
+                  <Input
+                    id="department"
+                    value={formData.department}
+                    onChange={(e) => setFormData(prev => ({ ...prev, department: e.target.value }))}
+                    placeholder="e.g., Computer Science"
+                    className="bg-white"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="level">Level</Label>
+                  <select
+                    id="level"
+                    value={formData.level}
+                    onChange={(e) => setFormData(prev => ({ ...prev, level: e.target.value }))}
+                    className="flex h-9 w-full rounded-md border border-input bg-white px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {levelOptions.map(level => (
+                      <option key={level} value={level}>{level}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <Label htmlFor="year">Year of Passing</Label>
+                  <Input
+                    id="year"
+                    value={formData.yearOfPassing}
+                    onChange={(e) => setFormData(prev => ({ ...prev, yearOfPassing: e.target.value }))}
+                    placeholder="2025"
+                    className="bg-white"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="cgpa">Grade/CGPA</Label>
+                  <Input
+                    id="cgpa"
+                    value={formData.cgpa}
+                    onChange={(e) => setFormData(prev => ({ ...prev, cgpa: e.target.value }))}
+                    placeholder="8.9/10.0 or A+"
+                    className="bg-white"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="status">Status</Label>
+                  <select
+                    id="status"
+                    value={formData.status}
+                    onChange={(e) => setFormData(prev => ({ ...prev, status: e.target.value }))}
+                    className="flex h-9 w-full rounded-md border border-input bg-white px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {statusOptions.map(status => (
+                      <option key={status} value={status}>
+                        {status.charAt(0).toUpperCase() + status.slice(1)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex gap-2">
+                <Button 
+                  onClick={saveEducation} 
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white"
+                >
+                  {editingItem ? 'Update' : 'Add'} Education
+                </Button>
+                <Button onClick={cancelEdit} variant="outline">
+                  Cancel
+                </Button>
+              </div>
             </div>
-          </div>
-          <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={onClose}>
+          ) : (
+            <Button
+              onClick={startAdding}
+              variant="outline"
+              className="w-full border-dashed border-emerald-500 text-emerald-700 hover:bg-emerald-50"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              Add New Education
+            </Button>
+          )}
+          
+          <div className="flex justify-end gap-2 pt-4 border-t">
+            <Button variant="outline" onClick={onClose}>
               Cancel
             </Button>
-            <Button type="submit" className="bg-[#6A0DAD] hover:bg-[#5A0B8F]">
-              Save Changes
+            <Button 
+              onClick={handleSubmit} 
+              className="bg-emerald-600 hover:bg-emerald-700 text-white"
+            >
+              Save All Changes
             </Button>
           </div>
-        </form>
+        </div>
       </DialogContent>
     </Dialog>
   );
