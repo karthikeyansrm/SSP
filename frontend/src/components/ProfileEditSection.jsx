@@ -38,41 +38,51 @@ const ProfileEditSection = () => {
       id: 'education',
       title: 'My Education',
       icon: Award,
-      description: 'Manage your academic qualifications',
-      color: 'bg-blue-50 text-blue-700',
-      data: userData.education
+      description: 'Manage your academic qualifications - Add multiple degrees, certifications',
+      color: 'bg-gradient-to-br from-emerald-50 to-teal-50 text-emerald-700 border-emerald-200',
+      buttonColor: 'bg-emerald-600 hover:bg-emerald-700',
+      data: userData.education,
+      count: Array.isArray(userData.education) ? userData.education.length : 0
     },
     {
       id: 'training',
       title: 'My Training',
       icon: BookOpen,
       description: 'Add courses and certifications',
-      color: 'bg-green-50 text-green-700',
-      data: userData.training
+      color: 'bg-gradient-to-br from-purple-50 to-violet-50 text-purple-700 border-purple-200',
+      buttonColor: 'bg-purple-600 hover:bg-purple-700',
+      data: userData.training,
+      count: Array.isArray(userData.training) ? userData.training.length : 0
     },
     {
       id: 'experience',
       title: 'My Experience',
       icon: Briefcase,
       description: 'Add internships and work experience',
-      color: 'bg-purple-50 text-purple-700',
-      data: userData.experience
+      color: 'bg-gradient-to-br from-indigo-50 to-blue-50 text-indigo-700 border-indigo-200',
+      buttonColor: 'bg-indigo-600 hover:bg-indigo-700',
+      data: userData.experience,
+      count: Array.isArray(userData.experience) ? userData.experience.length : 0
     },
     {
       id: 'softSkills',
       title: 'My Soft Skills',
       icon: MessageCircle,
       description: 'Languages and communication skills',
-      color: 'bg-orange-50 text-orange-700',
-      data: userData.softSkills
+      color: 'bg-gradient-to-br from-teal-50 to-cyan-50 text-teal-700 border-teal-200',
+      buttonColor: 'bg-teal-600 hover:bg-teal-700',
+      data: userData.softSkills,
+      count: Array.isArray(userData.softSkills) ? userData.softSkills.length : 0
     },
     {
       id: 'technicalSkills',
       title: 'My Skills (Technical)',
       icon: Code,
       description: 'Programming languages and technical skills',
-      color: 'bg-indigo-50 text-indigo-700',
-      data: userData.technicalSkills
+      color: 'bg-gradient-to-br from-slate-50 to-gray-50 text-slate-700 border-slate-200',
+      buttonColor: 'bg-slate-600 hover:bg-slate-700',
+      data: userData.technicalSkills,
+      count: Array.isArray(userData.technicalSkills) ? userData.technicalSkills.length : 0
     }
   ];
 
