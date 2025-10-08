@@ -67,17 +67,17 @@ const Dashboard = () => {
             </Card>
 
             {/* Suggestions */}
-            <Card className="border-l-4 border-l-[#FFD700]">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-[#FFD700]">
+            <Card className="border-l-4 border-l-amber-500 shadow-lg hover:shadow-xl transition-shadow">
+              <CardHeader className="bg-gradient-to-r from-amber-50 to-yellow-50">
+                <CardTitle className="flex items-center gap-2 text-amber-700">
                   <TrendingUp className="w-5 h-5" />
                   Suggested Next Steps
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
                 {suggestions.map((suggestion, index) => (
-                  <div key={index} className="p-3 bg-[#DEC8FE] rounded-lg">
-                    <p className="text-sm font-medium text-[#2E004F]">{suggestion}</p>
+                  <div key={index} className="p-3 bg-gradient-to-r from-amber-100 to-yellow-100 rounded-lg border-l-2 border-l-amber-500 hover:shadow-sm transition-shadow">
+                    <p className="text-sm font-medium text-amber-900">{suggestion}</p>
                   </div>
                 ))}
               </CardContent>
