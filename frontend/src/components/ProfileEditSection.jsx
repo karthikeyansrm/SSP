@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Edit3, BookOpen, Code, Briefcase, MessageCircle, Award } from 'lucide-react';
 import { Button } from './ui/button';
 import { Card, CardContent } from './ui/card';
+import { Badge } from './ui/badge';
 import {
   EducationEditModal,
   TrainingEditModal,
