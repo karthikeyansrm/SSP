@@ -98,19 +98,26 @@ const ProfileEditSection = () => {
           {editSections.map((section) => {
             const IconComponent = section.icon;
             return (
-              <Card key={section.id} className="hover:shadow-lg transition-shadow cursor-pointer">
+              <Card key={section.id} className={`hover:shadow-xl transition-all duration-300 cursor-pointer border-2 ${section.color.split('text-')[0]} hover:scale-105`}>
                 <CardContent className="p-6">
-                  <div className={`w-12 h-12 rounded-lg ${section.color} flex items-center justify-center mb-4`}>
-                    <IconComponent className="w-6 h-6" />
+                  <div className="flex items-center justify-between mb-4">
+                    <div className={`w-12 h-12 rounded-lg ${section.color} flex items-center justify-center shadow-md`}>
+                      <IconComponent className="w-6 h-6" />
+                    </div>
+                    {section.count > 0 && (
+                      <Badge className="bg-amber-100 text-amber-700 font-semibold">
+                        {section.count} items
+                      </Badge>
+                    )}
                   </div>
-                  <h3 className="font-semibold text-gray-900 mb-2">{section.title}</h3>
-                  <p className="text-sm text-gray-600 mb-4">{section.description}</p>
+                  <h3 className="font-bold text-gray-900 mb-2">{section.title}</h3>
+                  <p className="text-sm text-gray-600 mb-4 leading-relaxed">{section.description}</p>
                   <Button
                     onClick={() => setActiveModal(section.id)}
-                    className="w-full bg-[#6A0DAD] hover:bg-[#5A0B8F] text-white"
+                    className={`w-full ${section.buttonColor} text-white font-medium shadow-md hover:shadow-lg transition-all duration-200`}
                   >
                     <Edit3 className="w-4 h-4 mr-2" />
-                    Edit Details
+                    {section.id === 'education' ? 'Manage Education' : 'Edit Details'}
                   </Button>
                 </CardContent>
               </Card>
