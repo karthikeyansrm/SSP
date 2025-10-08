@@ -234,30 +234,30 @@ const Dashboard = () => {
               </Card>
 
               {/* 5. My Soft Skills */}
-              <Card className="h-full">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+              <Card className="h-full border-t-4 border-t-teal-500 shadow-lg hover:shadow-xl transition-shadow">
+                <CardHeader className="bg-gradient-to-r from-teal-50 to-cyan-50">
+                  <CardTitle className="flex items-center gap-2 text-teal-700">
                     <MessageCircle className="w-5 h-5" />
                     My Soft Skills
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                  <div>
-                    <p className="text-sm font-medium mb-2">Languages</p>
+                <CardContent className="space-y-4">
+                  <div className="p-3 bg-gradient-to-r from-teal-50 to-white rounded-lg border-l-2 border-l-teal-400">
+                    <p className="text-sm font-semibold mb-3 text-teal-700">Languages</p>
                     {softSkills.filter(skill => skill.type === 'language').map((skill, index) => (
-                      <div key={index} className="flex items-center justify-between mb-1">
-                        <span className="text-sm">{skill.name}</span>
+                      <div key={index} className="flex items-center justify-between mb-2 p-2 bg-white rounded border border-teal-100">
+                        <span className="text-sm font-medium text-gray-800">{skill.name}</span>
                         <div className="flex">
                           {renderStars(skill.level)}
                         </div>
                       </div>
                     ))}
                   </div>
-                  <div>
-                    <p className="text-sm font-medium mb-2">Communication</p>
+                  <div className="p-3 bg-gradient-to-r from-cyan-50 to-white rounded-lg border-l-2 border-l-cyan-400">
+                    <p className="text-sm font-semibold mb-3 text-cyan-700">Communication</p>
                     {softSkills.filter(skill => skill.type === 'communication').map((skill, index) => (
-                      <div key={index} className="flex items-center justify-between mb-1">
-                        <span className="text-sm">{skill.name}</span>
+                      <div key={index} className="flex items-center justify-between mb-2 p-2 bg-white rounded border border-cyan-100">
+                        <span className="text-sm font-medium text-gray-800">{skill.name}</span>
                         <div className="flex">
                           {renderStars(skill.level)}
                         </div>
