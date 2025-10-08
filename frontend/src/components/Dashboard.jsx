@@ -181,25 +181,25 @@ const Dashboard = () => {
               </Card>
 
               {/* 3. My Experience */}
-              <Card className="h-full">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+              <Card className="h-full border-t-4 border-t-indigo-500 shadow-lg hover:shadow-xl transition-shadow">
+                <CardHeader className="bg-gradient-to-r from-indigo-50 to-blue-50">
+                  <CardTitle className="flex items-center gap-2 text-indigo-700">
                     <Users className="w-5 h-5" />
                     My Experience
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {experienceData.slice(0, 2).map((exp, index) => (
-                    <div key={index} className="p-3 bg-gray-50 rounded-lg">
+                    <div key={index} className="p-4 bg-gradient-to-r from-indigo-50 to-white rounded-lg border-l-4 border-l-indigo-400 hover:shadow-md transition-shadow">
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
-                          <p className="font-medium text-sm">{exp.role}</p>
-                          <p className="text-xs text-gray-600">{exp.organization}</p>
-                          <p className="text-xs text-gray-500">{exp.duration}</p>
+                          <p className="font-semibold text-sm text-gray-800">{exp.role}</p>
+                          <p className="text-sm text-indigo-600 font-medium">{exp.organization}</p>
+                          <p className="text-xs text-gray-600 mt-1">{exp.duration}</p>
                         </div>
                         {exp.verified && (
-                          <Badge className="bg-[#28A745] hover:bg-[#28A745]">
-                            <Star className="w-3 h-3 mr-1" />
+                          <Badge className="bg-emerald-500 hover:bg-emerald-500 text-white">
+                            <CheckCircle className="w-3 h-3 mr-1" />
                             Verified
                           </Badge>
                         )}
