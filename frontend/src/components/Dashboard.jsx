@@ -268,24 +268,27 @@ const Dashboard = () => {
               </Card>
 
               {/* 6. My Technical Skills */}
-              <Card className="h-full">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+              <Card className="h-full border-t-4 border-t-slate-500 shadow-lg hover:shadow-xl transition-shadow">
+                <CardHeader className="bg-gradient-to-r from-slate-50 to-gray-50">
+                  <CardTitle className="flex items-center gap-2 text-slate-700">
                     <Code className="w-5 h-5" />
                     My Skills (Technical)
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {technicalSkills.map((skill, index) => (
-                    <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium">{skill.name}</span>
-                        {skill.verified && (
-                          <Badge className="bg-[#28A745] hover:bg-[#28A745] text-xs px-1 py-0">
-                            <CheckCircle className="w-3 h-3 mr-1" />
-                            <Star className="w-3 h-3" />
-                          </Badge>
-                        )}
+                    <div key={index} className="flex items-center justify-between p-3 bg-gradient-to-r from-slate-50 to-white rounded-lg border-l-2 border-l-slate-400 hover:shadow-sm transition-shadow">
+                      <div className="flex items-center gap-3">
+                        <span className="text-2xl">{skill.icon}</span>
+                        <div>
+                          <span className="text-sm font-semibold text-gray-800">{skill.name}</span>
+                          {skill.verified && (
+                            <Badge className="ml-2 bg-emerald-500 hover:bg-emerald-500 text-white text-xs px-2 py-0">
+                              <CheckCircle className="w-3 h-3 mr-1" />
+                              Verified
+                            </Badge>
+                          )}
+                        </div>
                       </div>
                       <div className="flex">
                         {renderStars(skill.level)}
