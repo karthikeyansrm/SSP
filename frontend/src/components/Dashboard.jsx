@@ -210,21 +210,21 @@ const Dashboard = () => {
               </Card>
 
               {/* 4. Opportunities */}
-              <Card className="h-full">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+              <Card className="h-full border-t-4 border-t-rose-500 shadow-lg hover:shadow-xl transition-shadow">
+                <CardHeader className="bg-gradient-to-r from-rose-50 to-pink-50">
+                  <CardTitle className="flex items-center gap-2 text-rose-700">
                     <ExternalLink className="w-5 h-5" />
                     Opportunities
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {opportunities.slice(0, 2).map((opp, index) => (
-                    <div key={index} className="p-3 border border-gray-200 rounded-lg">
-                      <h4 className="font-medium text-sm">{opp.title}</h4>
-                      <p className="text-xs text-gray-600 mb-1">{opp.company}</p>
+                    <div key={index} className="p-4 border-2 border-rose-100 bg-gradient-to-r from-rose-50 to-white rounded-lg hover:border-rose-200 transition-colors">
+                      <h4 className="font-semibold text-sm text-gray-800">{opp.title}</h4>
+                      <p className="text-sm text-rose-600 font-medium mb-2">{opp.company}</p>
                       <div className="flex items-center justify-between">
-                        <Badge variant="outline">{opp.type}</Badge>
-                        <Button size="sm" className="bg-[#FFD700] hover:bg-[#E6C200] text-[#6A0DAD]">
+                        <Badge className="bg-rose-100 text-rose-700 hover:bg-rose-100">{opp.type}</Badge>
+                        <Button size="sm" className="bg-rose-500 hover:bg-rose-600 text-white font-medium">
                           Apply Now
                         </Button>
                       </div>
