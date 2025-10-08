@@ -88,33 +88,66 @@ const Dashboard = () => {
           <div className="lg:col-span-2">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               
-              {/* 1. My Education */}
-              <Card className="h-full">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-[#6A0DAD]">
+              {/* 1. My Education - Multiple Entries */}
+              <Card className="h-full border-t-4 border-t-emerald-500 shadow-lg hover:shadow-xl transition-shadow">
+                <CardHeader className="bg-gradient-to-r from-emerald-50 to-teal-50">
+                  <CardTitle className="flex items-center gap-2 text-emerald-700">
                     <Award className="w-5 h-5" />
                     My Education
+                    <Badge className="ml-auto bg-emerald-100 text-emerald-700 hover:bg-emerald-100">
+                      {educationData.length} Qualifications
+                    </Badge>
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                  <div>
-                    <p className="font-medium text-gray-800">{educationData.degree}</p>
-                    <p className="text-sm text-gray-600">{educationData.university}</p>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4 text-sm">
-                    <div>
-                      <p className="text-gray-500">Year</p>
-                      <p className="font-medium">{educationData.yearOfPassing}</p>
+                <CardContent className="space-y-4 max-h-80 overflow-y-auto">
+                  {educationData.map((education, index) => (
+                    <div key={education.id} className={`p-4 rounded-lg border-l-4 ${
+                      education.status === 'ongoing' 
+                        ? 'border-l-blue-500 bg-blue-50' 
+                        : education.level === 'Bachelor\'s' 
+                          ? 'border-l-emerald-500 bg-emerald-50'
+                          : education.level === 'Certificate'
+                            ? 'border-l-amber-500 bg-amber-50'
+                            : 'border-l-gray-500 bg-gray-50'
+                    } hover:shadow-md transition-shadow`}>
+                      <div className="flex items-start justify-between mb-2">
+                        <div className="flex-1">
+                          <h4 className="font-semibold text-gray-800 text-sm">{education.degree}</h4>
+                          <p className="text-sm text-gray-600 font-medium">{education.university}</p>
+                        </div>
+                        <Badge className={`${
+                          education.status === 'ongoing' 
+                            ? 'bg-blue-500 hover:bg-blue-500' 
+                            : 'bg-emerald-500 hover:bg-emerald-500'
+                        } text-white text-xs`}>
+                          {education.status}
+                        </Badge>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 text-xs">
+                        <div>
+                          <p className="text-gray-500 font-medium">Level</p>
+                          <p className="font-semibold text-gray-700">{education.level}</p>
+                        </div>
+                        <div>
+                          <p className="text-gray-500 font-medium">Year</p>
+                          <p className="font-semibold text-gray-700">{education.yearOfPassing}</p>
+                        </div>
+                        <div>
+                          <p className="text-gray-500 font-medium">Grade</p>
+                          <p className="font-semibold text-gray-700">{education.cgpa}</p>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-gray-500">CGPA</p>
-                      <p className="font-medium">{educationData.cgpa}</p>
-                    </div>
+                  ))}
+                  <div className="flex gap-2 mt-4">
+                    <Button className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-medium">
+                      <Edit className="w-4 h-4 mr-2" />
+                      Edit Education
+                    </Button>
+                    <Button variant="outline" className="border-emerald-500 text-emerald-700 hover:bg-emerald-50">
+                      + Add More
+                    </Button>
                   </div>
-                  <Button className="w-full bg-[#FFD700] hover:bg-[#E6C200] text-[#6A0DAD] font-medium">
-                    <Edit className="w-4 h-4 mr-2" />
-                    Edit Details
-                  </Button>
                 </CardContent>
               </Card>
 
