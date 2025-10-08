@@ -115,7 +115,7 @@ const ProfileHeroEdit = ({ onEditClick }) => {
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <h3 className="text-lg font-bold text-gray-900">Employability Score</h3>
-                    <span className="text-2xl font-bold text-[#6A0DAD]">78%</span>
+                    <span className="text-2xl font-bold text-indigo-600">78%</span>
                   </div>
                   
                   <div className="space-y-2">
@@ -125,11 +125,11 @@ const ProfileHeroEdit = ({ onEditClick }) => {
                         className="h-4 bg-gray-300 rounded-full overflow-hidden"
                       />
                       <div 
-                        className="absolute top-0 left-0 h-full bg-gradient-to-r from-[#6A0DAD] to-[#FFD700] rounded-full transition-all duration-300"
+                        className="absolute top-0 left-0 h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-amber-400 rounded-full transition-all duration-300 shadow-sm"
                         style={{ width: '78%' }}
                       />
                     </div>
-                    <div className="flex justify-between text-xs text-gray-500">
+                    <div className="flex justify-between text-xs text-gray-600 font-medium">
                       <span>Beginner</span>
                       <span>Expert</span>
                     </div>
