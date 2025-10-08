@@ -19,11 +19,11 @@ const Header = ({ activeTab, setActiveTab }) => {
   ];
 
   return (
-    <header className="bg-[#6A0DAD] text-white py-4 px-6 shadow-lg">
+    <header className="bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 text-white py-4 px-6 shadow-xl">
       <div className="flex items-center justify-between max-w-7xl mx-auto">
         {/* Logo */}
         <div className="flex items-center space-x-2">
-          <div className="w-8 h-8 bg-[#FFD700] rounded-full flex items-center justify-center text-[#6A0DAD] font-bold">
+          <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-full flex items-center justify-center text-indigo-700 font-bold shadow-md">
             SP
           </div>
           <span className="text-xl font-bold">Skill Passport</span>
@@ -35,10 +35,10 @@ const Header = ({ activeTab, setActiveTab }) => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`py-2 px-4 text-sm font-medium transition-colors duration-200 border-b-2 ${
+              className={`py-2 px-4 text-sm font-medium transition-all duration-200 border-b-2 rounded-t-lg ${
                 activeTab === tab.id
-                  ? 'text-[#FFD700] border-[#FFD700]'
-                  : 'text-white border-transparent hover:text-[#FFD700] hover:border-[#FFD700]'
+                  ? 'text-amber-300 border-amber-300 bg-white/10'
+                  : 'text-white border-transparent hover:text-amber-300 hover:border-amber-300 hover:bg-white/10'
               }`}
             >
               {tab.label}
@@ -49,7 +49,7 @@ const Header = ({ activeTab, setActiveTab }) => {
         {/* Profile Dropdown */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="flex items-center space-x-2 text-white hover:text-[#FFD700] hover:bg-[#5A0B8F]">
+            <Button variant="ghost" className="flex items-center space-x-2 text-white hover:text-amber-300 hover:bg-white/10 rounded-lg">
               <User className="w-5 h-5" />
               <ChevronDown className="w-4 h-4" />
             </Button>
