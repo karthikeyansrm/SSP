@@ -93,10 +93,10 @@ const ProfileHeroEdit = ({ onEditClick }) => {
               <div className="space-y-6">
                 
                 {/* QR Code Card */}
-                <Card className="bg-gradient-to-br from-purple-100 to-purple-200 border-0 rounded-xl">
+                <Card className="bg-gradient-to-br from-indigo-100 to-blue-100 border-0 rounded-xl shadow-lg border-t-2 border-t-indigo-400">
                   <CardContent className="p-6 text-center">
-                    <div className="w-24 h-24 mx-auto mb-4 bg-white rounded-lg flex items-center justify-center shadow-sm">
-                      <div className="w-20 h-20 bg-[#6A0DAD] rounded grid grid-cols-5 gap-px p-1">
+                    <div className="w-24 h-24 mx-auto mb-4 bg-white rounded-lg flex items-center justify-center shadow-md">
+                      <div className="w-20 h-20 bg-gradient-to-br from-indigo-600 to-purple-600 rounded grid grid-cols-5 gap-px p-1">
                         {[...Array(25)].map((_, i) => (
                           <div 
                             key={i} 
@@ -105,7 +105,7 @@ const ProfileHeroEdit = ({ onEditClick }) => {
                         ))}
                       </div>
                     </div>
-                    <p className="text-sm text-gray-600 font-medium">
+                    <p className="text-sm text-indigo-700 font-semibold">
                       PASSPORT-ID: SP-2024-8421
                     </p>
                   </CardContent>
