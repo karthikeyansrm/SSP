@@ -234,9 +234,20 @@ const Dashboard = () => {
               {/* 3. My Experience */}
               <Card className="h-full border-t-4 border-t-indigo-500 shadow-lg hover:shadow-xl transition-shadow">
                 <CardHeader className="bg-gradient-to-r from-indigo-50 to-blue-50">
-                  <CardTitle className="flex items-center gap-2 text-indigo-700">
-                    <Users className="w-5 h-5" />
-                    My Experience
+                  <CardTitle className="flex items-center justify-between text-indigo-700">
+                    <div className="flex items-center gap-2">
+                      <Users className="w-5 h-5" />
+                      My Experience
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setActiveModal('experience')}
+                      className="text-indigo-600 hover:text-indigo-700 hover:bg-indigo-100 p-1"
+                      title="Edit Experience"
+                    >
+                      <Edit className="w-4 h-4" />
+                    </Button>
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
