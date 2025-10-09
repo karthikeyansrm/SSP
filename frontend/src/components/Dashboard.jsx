@@ -133,7 +133,7 @@ const Dashboard = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4 max-h-80 overflow-y-auto">
-                  {educationData.map((education, index) => (
+                  {userData.education.map((education, index) => (
                     <div key={education.id} className={`p-4 rounded-lg border-l-4 ${
                       education.status === 'ongoing' 
                         ? 'border-l-blue-500 bg-blue-50' 
