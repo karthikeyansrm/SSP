@@ -113,12 +113,23 @@ const Dashboard = () => {
               {/* 1. My Education - Multiple Entries */}
               <Card className="h-full border-t-4 border-t-emerald-500 shadow-lg hover:shadow-xl transition-shadow">
                 <CardHeader className="bg-gradient-to-r from-emerald-50 to-teal-50">
-                  <CardTitle className="flex items-center gap-2 text-emerald-700">
-                    <Award className="w-5 h-5" />
-                    My Education
-                    <Badge className="ml-auto bg-emerald-100 text-emerald-700 hover:bg-emerald-100">
-                      {educationData.length} Qualifications
-                    </Badge>
+                  <CardTitle className="flex items-center justify-between text-emerald-700">
+                    <div className="flex items-center gap-2">
+                      <Award className="w-5 h-5" />
+                      My Education
+                      <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100">
+                        {userData.education.length} Qualifications
+                      </Badge>
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setActiveModal('education')}
+                      className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-100 p-1"
+                      title="Edit Education"
+                    >
+                      <Edit className="w-4 h-4" />
+                    </Button>
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4 max-h-80 overflow-y-auto">
