@@ -173,9 +173,15 @@ const Dashboard = () => {
                     </div>
                   ))}
                   <div className="text-center mt-4">
-                    <p className="text-sm text-emerald-600 font-medium">
-                      Go to Profile → Edit to manage education
-                    </p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setActiveModal('education')}
+                      className="border-emerald-500 text-emerald-700 hover:bg-emerald-50"
+                    >
+                      <Edit className="w-4 h-4 mr-2" />
+                      Manage Education
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
