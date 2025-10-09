@@ -206,7 +206,7 @@ const Dashboard = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {trainingData.slice(0, 2).map((training, index) => (
+                  {userData.training.slice(0, 2).map((training, index) => (
                     <div key={index} className="space-y-3 p-3 bg-gradient-to-r from-purple-50 to-white rounded-lg border-l-2 border-l-purple-400">
                       <div className="flex justify-between items-start">
                         <p className="text-sm font-semibold text-gray-800">{training.course}</p>
