@@ -34,6 +34,22 @@ import {
 } from './ProfileEditModals';
 
 const Dashboard = () => {
+  const [activeModal, setActiveModal] = useState(null);
+  const [userData, setUserData] = useState({
+    education: educationData,
+    training: trainingData,
+    experience: experienceData,
+    technicalSkills: technicalSkills,
+    softSkills: softSkills
+  });
+
+  const handleSave = (section, data) => {
+    setUserData(prev => ({
+      ...prev,
+      [section]: data
+    }));
+  };
+
   const renderStars = (level) => {
     return [...Array(5)].map((_, i) => (
       <Star 
