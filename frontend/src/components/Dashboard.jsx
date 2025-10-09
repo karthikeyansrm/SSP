@@ -220,8 +220,13 @@ const Dashboard = () => {
                       <p className="text-xs text-purple-700 font-medium">{training.progress}% Complete</p>
                     </div>
                   ))}
-                  <Button variant="outline" className="w-full border-purple-500 text-purple-700 hover:bg-purple-50 font-medium">
-                    View All Courses
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setActiveModal('training')}
+                    className="w-full border-purple-500 text-purple-700 hover:bg-purple-50 font-medium"
+                  >
+                    <Edit className="w-4 h-4 mr-2" />
+                    Edit Training
                   </Button>
                 </CardContent>
               </Card>
